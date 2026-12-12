@@ -306,7 +306,7 @@ if(s){s.value=TNSSET;s.onchange=function(){TNSSET=s.value;sv('ebk-jise-set',TNSS
 })();</script>
 <button type="button" id="back" hidden>← 돌아가기</button>
 <h1 class="cover">재즈 즉흥연주<br><small>듣기에서 자기 목소리까지</small></h1><p class="cover2"><span>YOUNGHO EDITION</span></p>
-<p class="dim" style="font-family:var(--f-ui);margin-top:0">천영호 · 듣는 전자책(EBK-001) · 쉬운말판 한 권 · 만든 날 2026-12-12 15:11 · 쉬운말판</p>
+<p class="dim" style="font-family:var(--f-ui);margin-top:0">천영호 · 듣는 전자책(EBK-001) · 쉬운말판 한 권 · 만든 날 2026-12-12 16:49 · 쉬운말판</p>
 <nav class="toc"><b>차례</b><ul><li><a href="#c0">앞머리 — 이 책이 선 자리 · 읽는 법 · 차례</a></li>
 <li><a href="#c1">제1부 · 들은 것과 그 관계를 말하는 법</a></li>
 <li><a href="#c2">001 · 이름 붙이기 전에 먼저 듣기</a></li>
@@ -1858,4 +1858,15 @@ function upd(){busy=0;var y=150,cur=null;for(var i=0;i<S.length;i++){if(S[i].get
 addEventListener('scroll',function(){if(!busy){busy=1;requestAnimationFrame(upd)}},{passive:true});addEventListener('load',upd);upd();
 document.getElementById('ebktop').onclick=function(){try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}};})();</script>
 
+<script>/* 새 판 띠(정본 꾸러미 sw.새판띠 — PRG 12-12): 앱이 깨어날 때 · 30분마다 새 판 확인, 다 받으면 띠 → 「최신판으로」 누르면 다시 읽음. 처음 8초 안에 바뀌면 틀이 저절로 다시 읽고, 그 뒤(읽는 중 · 듣는 중)에는 저절로 다시 읽지 않고 띠만 */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname))(function(){
+var sw=navigator.serviceWorker,had=!!sw.controller,t0=Date.now(),RK="ebk-jise-rl";
+if(RK)setTimeout(function(){try{sessionStorage.setItem(RK,'1')}catch(e){}},8000);
+function bar(){if(document.getElementById('swnew'))return;var d=document.createElement('div');d.id='swnew';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(50px + env(safe-area-inset-top,0px));z-index:80;display:flex;gap:10px;align-items:center;background:#155E63;color:#fff;border-radius:22px;padding:6px 6px 6px 16px;box-shadow:0 2px 12px rgba(0,0,0,.3);font-size:15px;white-space:nowrap';d.innerHTML='새 판이 있습니다 <button type="button" style="font:inherit;font-weight:700;border:0;border-radius:16px;padding:7px 14px;background:#fff;color:#155E63">최신판으로</button><button type="button" aria-label="닫기" style="font:inherit;border:0;background:none;color:#fff;padding:4px 8px">✕</button>';var b=d.getElementsByTagName('button');b[0].onclick=function(){location.reload()};b[1].onclick=function(){d.remove()};document.body.appendChild(d)}
+sw.addEventListener('controllerchange',function(){if(had&&Date.now()-t0>8000)bar();had=true});
+function up(){if(navigator.onLine===false)return;sw.getRegistration().then(function(r){if(r)return r.update()}).catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')up()});
+window.addEventListener('pageshow',function(e){if(e.persisted)up()});
+setInterval(function(){if(document.visibilityState==='visible')up()},1800000);
+})()}catch(e){}</script>
 </body></html>
